@@ -1,18 +1,21 @@
 import java.time.LocalDate;
 
-void main() {
-    Assignment a = new Assignment("Math HW", LocalDate.of(2026, 11, 10));
+public class AssignmentTest {
 
-    check("name is set", a.getName().equals("Math HW"));
-    check("due date is set", a.getDueDate().equals(LocalDate.of(2026, 11, 10)));
-    check("new assignment is not done", a.isDone() == false);
+    public static void main(String[] args) {
+        Assignment a = new Assignment("Math HW", LocalDate.of(2026, 11, 10));
 
-    a.markDone();
-    check("markDone sets done to true", a.isDone() == true);
+        check("name is set", a.getName().equals("Math HW"));
+        check("due date is set", a.getDueDate().equals(LocalDate.of(2026, 11, 10)));
+        check("new assignment is not done", a.isDone() == false);
 
-    IO.println(a);
-}
+        a.markDone();
+        check("markDone sets done to true", a.isDone() == true);
 
-void check(String label, boolean passed) {
-    IO.println((passed ? "PASS" : "FAIL") + ": " + label);
+        IO.println(a);
+    }
+
+    static void check(String label, boolean passed) {
+        IO.println((passed ? "PASS" : "FAIL") + ": " + label);
+    }
 }
