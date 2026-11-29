@@ -19,6 +19,7 @@ import net.fortuna.ical4j.util.CompatibilityHints;
 
 public class BrightspaceImport {
 
+    // Brightspace files can be messy so let iCal4j be less strict
     static {
         CompatibilityHints.setHintEnabled(CompatibilityHints.KEY_RELAXED_PARSING, true);
         CompatibilityHints.setHintEnabled(CompatibilityHints.KEY_RELAXED_VALIDATION, true);
@@ -34,6 +35,7 @@ public class BrightspaceImport {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder(URI.create(url)).build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        // iCal4j needs a stream, so turn the text into one
         try (InputStream in = new ByteArrayInputStream(response.body().getBytes(StandardCharsets.UTF_8))) {
             return parse(in);
         }
@@ -46,6 +48,7 @@ public class BrightspaceImport {
             VEvent event = (VEvent) component;
             String name = event.getSummary().getValue();
             String start = event.getStartDate().getValue();
+            // The timestamp may have a time in it, so just grab the first 8 chars which is the date
             LocalDate dueDate = LocalDate.parse(start.substring(0, 8), DateTimeFormatter.BASIC_ISO_DATE);
             assignments.add(new Assignment(name, dueDate));
         }

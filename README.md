@@ -30,3 +30,24 @@ Things I'd like to add later, after the MVP works:
 - CSV file for storage
 - iCal4j and HttpClient for the Brightspace import (later)
 - java.time for dates
+
+## How to build and run
+
+The iCal4j jars live in `lib/`, so they go on the classpath.
+
+Compile and run:
+
+```
+javac -cp "lib/*" src/*.java
+java -cp "src:lib/*" Main
+```
+
+When it runs, it asks for a Brightspace calendar link. Paste one to import your
+assignments, or press enter to skip.
+
+Run a test the same way:
+
+```
+javac -cp "lib/*" src/*.java tests/*.java
+java -cp "src:tests:lib/*" PlannerTest
+```

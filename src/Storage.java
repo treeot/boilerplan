@@ -21,6 +21,7 @@ public class Storage {
             if (line.isBlank()) {
                 continue;
             }
+            // If a name has a comma in it, the loading will break since the CSV stores the assignment as fields separated by commas.
             String[] parts = line.split(",");
             Assignment a = new Assignment(parts[0], LocalDate.parse(parts[1]));
             if (parts[2].equals("true")) {
