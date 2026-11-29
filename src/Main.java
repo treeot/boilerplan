@@ -1,4 +1,7 @@
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
 
 void main() throws Exception {
     IO.println("Welcome to BoilerPlan, an assignment tracker.");
@@ -32,5 +35,26 @@ void main() throws Exception {
     IO.println("Loaded back from assignments.csv:");
     for (Assignment a : reopened.getSortedByDueDate()) {
         IO.println("- " + a);
+    }
+
+    String brightspaceUrl = System.getenv("BRIGHTSPACE_URL");
+    Path brightspaceFile = Path.of("brightspace.ics");
+    List<Assignment> imported = null;
+    if (brightspaceUrl != null) {
+        imported = BrightspaceImport.loadFromUrl(brightspaceUrl);
+    } else if (Files.exists(brightspaceFile)) {
+        imported = BrightspaceImport.load(brightspaceFile.toString());
+    }
+
+    if (imported != null) {
+        for (Assignment a : imported) {
+            reopened.add(a);
+        }
+
+        IO.println("");
+        IO.println("After importing from Brightspace:");
+        for (Assignment a : reopened.getSortedByDueDate()) {
+            IO.println("- " + a);
+        }
     }
 }

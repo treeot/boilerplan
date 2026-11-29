@@ -15,3 +15,7 @@ target/
 
 # Local non-Maven compile output
 out/
+
+# Generated files
+assignments.csv
+brightspace.ics
