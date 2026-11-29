@@ -27,6 +27,18 @@ public class Assignment {
         this.done = true;
     }
 
+    public void markNotDone() {
+        this.done = false;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
     public String toString() {
         String status = done ? "done" : "not done";
         return name + " (due " + dueDate + ") - " + status;

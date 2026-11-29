@@ -17,7 +17,22 @@ public class Planner {
         assignments.get(index).markDone();
     }
 
+    public void remove(int index) {
+        assignments.remove(index);
+    }
+
+    // two assignments count as the same if the name and due date match
+    public boolean contains(Assignment assignment) {
+        for (Assignment a : assignments) {
+            if (a.getName().equals(assignment.getName()) && a.getDueDate().equals(assignment.getDueDate())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public List<Assignment> getSortedByDueDate() {
+        // Sorting changes the list, so copy it to keep the original order
         List<Assignment> sorted = new ArrayList<>(assignments);
         sorted.sort(Comparator.comparing(Assignment::getDueDate));
         return sorted;
