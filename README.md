@@ -6,6 +6,16 @@ Students have trouble keeping track of assignments and deadlines from different
 classes even with Brightspace. BoilerPlan is a study planner that makes it easier
 to see upcoming assignments and stay organized.
 
+## How It Works
+
+You run BoilerPlan in the terminal and pick what to do from a menu. It keeps a list
+of your assignments and lets you add them, sort them by due date, and mark them done.
+It saves the list to a CSV file so it's still there next time. It can also pull
+assignments from a Brightspace calendar link, and export your list to an `.ics` file
+you can add to a calendar app.
+
+![System diagram](docs/system-diagram.png)
+
 ## Tech stack
 
 - Java 27
