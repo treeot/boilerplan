@@ -1,5 +1,7 @@
 # BoilerPlan
 
+A terminal study planner for tracking assignments and deadlines.
+
 ## Goal
 
 Students have trouble keeping track of assignments and deadlines from different
