@@ -21,7 +21,7 @@ public class Planner {
         assignments.remove(index);
     }
 
-    // two assignments count as the same if the name and due date match
+    // Two assignments count as the same if the name and due date match
     public boolean contains(Assignment assignment) {
         for (Assignment a : assignments) {
             if (a.getName().equals(assignment.getName()) && a.getDueDate().equals(assignment.getDueDate())) {

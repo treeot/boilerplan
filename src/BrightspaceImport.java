@@ -35,7 +35,7 @@ public class BrightspaceImport {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder(URI.create(url)).build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        // iCal4j needs a stream, so turn the text into one
+        // Wrap the text in a stream since iCal4j reads from a stream, not a string
         try (InputStream in = new ByteArrayInputStream(response.body().getBytes(StandardCharsets.UTF_8))) {
             return parse(in);
         }

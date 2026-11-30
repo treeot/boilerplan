@@ -20,7 +20,7 @@ public class CalendarExport {
         out.append("PRODID:-//BoilerPlan//EN\n");
         for (Assignment a : assignments) {
             out.append("BEGIN:VEVENT\n");
-            // Events needs a unqiue id, so use the name and date
+            // Each event needs a unique id, so use the name and date
             out.append("UID:").append(a.getName().replace(" ", "-")).append("-").append(a.getDueDate()).append("@boilerplan\n");
             out.append("DTSTAMP:").append(stamp).append("\n");
             out.append("SUMMARY:").append(a.getName()).append("\n");

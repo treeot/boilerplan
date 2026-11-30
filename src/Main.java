@@ -12,7 +12,7 @@ public class Main {
 
         Planner planner = new Planner();
 
-        // load saved assignments so they carry over between runs
+        // Load saved assignments so they carry over between runs
         if (Files.exists(Path.of("assignments.csv"))) {
             for (Assignment a : Storage.load("assignments.csv")) {
                 planner.add(a);
@@ -59,7 +59,7 @@ public class Main {
         String date = IO.readln("Due date (YYYY-MM-DD): ");
         try {
             Assignment assignment = new Assignment(name, LocalDate.parse(date.trim()));
-            // skip it if we already have one with the same name and date
+            // Skip it if we already have one with the same name and date
             if (planner.contains(assignment)) {
                 IO.println("You already have that assignment.");
                 return;
@@ -67,7 +67,7 @@ public class Main {
             planner.add(assignment);
             IO.println("Added " + name + ".");
         } catch (DateTimeParseException e) {
-            // a bad date would crash LocalDate.parse, so catch it and skip the add
+            // A bad date would crash LocalDate.parse, so catch it and skip the add
             IO.println("That date isn't in YYYY-MM-DD form, so nothing was added.");
         }
     }
@@ -160,7 +160,7 @@ public class Main {
             }
             int added = 0;
             for (Assignment a : imported) {
-                // skip ones we already have so re-importing doesn't make duplicates
+                // Skip ones we already have so re-importing doesn't make duplicates
                 if (!planner.contains(a)) {
                     planner.add(a);
                     added++;
@@ -168,7 +168,7 @@ public class Main {
             }
             IO.println("Imported " + added + " new assignments (skipped " + (imported.size() - added) + " already on the list).");
         } catch (Exception e) {
-            // a bad link or no internet throws, so catch it instead of crashing the app
+            // A bad link or no internet throws, so catch it instead of crashing the app
             IO.println("Couldn't import from Brightspace (" + e.getMessage() + ").");
         }
     }
@@ -185,7 +185,7 @@ public class Main {
             if (unfinishedOnly && a.isDone()) {
                 continue;
             }
-            // keep the number tied to the full list so picking by number still works after filtering
+            // Keep the number tied to the full list so picking by number still works after filtering
             String line = (i + 1) + ". " + a;
             if (!a.isDone()) {
                 line += "  " + dueLabel(a.getDueDate());
@@ -194,7 +194,7 @@ public class Main {
         }
     }
 
-    // a short "how far away is this" label for an unfinished assignment
+    // A short "how far away is this" label for an unfinished assignment
     static String dueLabel(LocalDate dueDate) {
         long days = ChronoUnit.DAYS.between(LocalDate.now(), dueDate);
         if (days < 0) {
@@ -206,7 +206,7 @@ public class Main {
         }
     }
 
-    // turn the number the user typed into the matching spot in the planner's own list
+    // Turn the number the user typed into the matching spot in the planner's own list
     static int chooseIndex(Planner planner, List<Assignment> sorted, String input) {
         try {
             int number = Integer.parseInt(input.trim());
