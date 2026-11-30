@@ -22,7 +22,7 @@ you can add to a calendar app.
 
 - Java 27
 - CSV file for storage
-- iCal4j and HttpClient for the Brightspace import (later)
+- iCal4j and HttpClient for the Brightspace import
 - java.time for dates
 
 ## How to build and run
@@ -83,3 +83,7 @@ Beyond the MVP:
 - [ ] Automatically refresh Brightspace assignments
 - [ ] Sync with Google or Outlook Calendar
 - [ ] Use AI to find assignments in a syllabus
+
+## Demo
+
+Video walkthrough: https://youtu.be/6XoaQI_DSqI
