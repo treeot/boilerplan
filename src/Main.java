@@ -46,7 +46,8 @@ public class Main {
         }
 
         Storage.save(planner.getAssignments(), "assignments.csv");
-        IO.println("\nSaved to assignments.csv. Bye!");
+        CalendarExport.save(planner.getAssignments(), "my-assignments.ics");
+        IO.println("\nSaved to assignments.csv and exported to my-assignments.ics. Bye!");
     }
 
     static void addAssignment(Planner planner) {
